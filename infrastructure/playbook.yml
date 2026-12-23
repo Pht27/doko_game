@@ -1,9 +1,9 @@
 ---
+# Requires the shared server setup (Docker, doko-net, Caddy) from the infra repo.
 - name: Doko Server Setup
   hosts: doko
   become: true
 
   roles:
-    - docker
     - app-deploy
     - maintenance

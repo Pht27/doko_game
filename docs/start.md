@@ -58,6 +58,9 @@ Keyphrase: Providername
 
 ## Ansible Playbook ausführen
 
+Docker, das Netz `doko-net`, Caddy und der wöchentliche Reboot kommen aus dem separaten
+Infra-Repo. Dessen Playbook muss auf einem neuen Server zuerst laufen.
+
 Ansible SSHt als `root` auf den Server. Dafür muss der private Key im SSH-Agent geladen sein.
 
 ```sh

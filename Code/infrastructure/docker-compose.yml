@@ -1,25 +1,5 @@
+# Caddy (ports 80/443) and the doko-net network live in the separate infra repo.
 services:
-  # =========================
-  # CADDY (single entrypoint)
-  # =========================
-  caddy:
-    image: caddy:alpine
-    container_name: caddy
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - /root/opt/doko-frontend:/srv
-      - /root/opt/doko-staging-frontend:/srv-staging
-    depends_on:
-      - backend
-      - backend-staging
-    networks:
-      - doko-net
-    restart: unless-stopped
-
   # =========================
   # POSTGRESQL
   # =========================
@@ -97,7 +77,6 @@ services:
       - dbt
 
 volumes:
-  caddy_data:
   postgres_data:
 
 networks:

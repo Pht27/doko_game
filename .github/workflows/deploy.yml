@@ -24,7 +24,7 @@ jobs:
             docker compose -f Code/infrastructure/docker-compose.yml \
               --env-file Code/infrastructure/.env \
               up --build -d --no-deps backend
-            docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+            caddy-site Code/infrastructure/caddy/doko.caddy || exit 1
             docker compose -f Code/infrastructure/docker-compose.yml \
               --env-file Code/infrastructure/.env \
               --profile dbt \

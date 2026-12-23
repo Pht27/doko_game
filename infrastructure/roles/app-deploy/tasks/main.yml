@@ -40,3 +40,7 @@
     -c "CREATE SCHEMA IF NOT EXISTS analytics;
         GRANT ALL ON SCHEMA analytics TO doko_app;
         ALTER DEFAULT PRIVILEGES IN SCHEMA analytics GRANT ALL ON TABLES TO doko_app;"
+
+- name: Install Caddy site config
+  command: caddy-site "{{ app_path }}/Code/infrastructure/caddy/doko.caddy"
+  changed_when: false
